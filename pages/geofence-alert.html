@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>围栏告警 - 设备远程管理系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-gray-50">
+  <div class="p-6">
+    <!-- 页面标题 -->
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-800">围栏告警记录</h1>
+        <p class="text-gray-500 text-sm mt-1">查看和处理电子围栏告警事件</p>
+      </div>
+      <div class="flex space-x-3">
+        <button class="btn-press px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+          <i class="fas fa-file-export mr-2"></i>导出
+        </button>
+        <button class="btn-press px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+          <i class="fas fa-check-double mr-2"></i>批量处理
+        </button>
+      </div>
+    </div>
+
+    <!-- 统计卡片 -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+      <div class="bg-white rounded-lg shadow p-4 border-l-4 border-red-500">
+        <p class="text-sm text-gray-500">待处理告警</p>
+        <p class="text-2xl font-bold text-red-600">12</p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4 border-l-4 border-yellow-500">
+        <p class="text-sm text-gray-500">处理中</p>
+        <p class="text-2xl font-bold text-yellow-600">5</p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4 border-l-4 border-green-500">
+        <p class="text-sm text-gray-500">今日已处理</p>
+        <p class="text-2xl font-bold text-green-600">28</p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4 border-l-4 border-blue-500">
+        <p class="text-sm text-gray-500">本月累计</p>
+        <p class="text-2xl font-bold text-blue-600">156</p>
+      </div>
+    </div>
+
+    <!-- 筛选栏 -->
+    <div class="bg-white rounded-lg shadow p-4 mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+        <div class="relative">
+          <input type="text" placeholder="设备序列号/名称" class="input-focus w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none">
+          <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+        </div>
+        <select class="input-focus w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none">
+          <option value="">告警类型</option>
+          <option value="in">入圈告警</option>
+          <option value="out">出圈告警</option>
+        </select>
+        <select class="input-focus w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none">
+          <option value="">车辆型号</option>
+          <option value="model-x">Model X</option>
+          <option value="model-y">Model Y</option>
+        </select>
+        <select class="input-focus w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none">
+          <option value="">状态</option>
+          <option value="pending">待处理</option>
+          <option value="processing">处理中</option>
+          <option value="resolved">已处理</option>
+        </select>
+        <input type="date" class="input-focus w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none" placeholder="日期">
+      </div>
+    </div>
+
+    <!-- 告警表格 -->
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-gray-50">
+            <tr class="border-b border-gray-200">
+              <th class="text-left py-3 px-4">
+                <input type="checkbox" class="rounded border-gray-300">
+              </th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">告警时间</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">设备名称</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">车辆型号</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">围栏名称</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">告警类型</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">状态</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-gray-100 table-row-hover bg-red-50">
+              <td class="py-3 px-4">
+                <input type="checkbox" class="rounded border-gray-300">
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-600">2024-01-15 14:32</td>
+              <td class="py-3 px-4 text-sm font-medium text-gray-800">设备 A-001</td>
+              <td class="py-3 px-4 text-sm text-gray-600">Model X</td>
+              <td class="py-3 px-4 text-sm text-gray-600">北京朝阳区围栏 A 区</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-red-100 text-red-600">
+                  <i class="fas fa-arrow-right mr-1"></i>出圈告警
+                </span>
+              </td>
+              <td class="py-3 px-4">
+                <span class="badge bg-red-100 text-red-600">待处理</span>
+              </td>
+              <td class="py-3 px-4">
+                <div class="flex space-x-2">
+                  <button class="text-blue-600 hover:text-blue-800 text-sm" title="查看详情">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="text-green-600 hover:text-green-800 text-sm" title="处理">
+                    <i class="fas fa-check"></i>
+                  </button>
+                  <button class="text-red-600 hover:text-red-800 text-sm" title="忽略">
+                    <i class="fas fa-times"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr class="border-b border-gray-100 table-row-hover bg-red-50">
+              <td class="py-3 px-4">
+                <input type="checkbox" class="rounded border-gray-300">
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-600">2024-01-15 13:45</td>
+              <td class="py-3 px-4 text-sm font-medium text-gray-800">设备 B-023</td>
+              <td class="py-3 px-4 text-sm text-gray-600">Model Y</td>
+              <td class="py-3 px-4 text-sm text-gray-600">上海浦东围栏 B 区</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-red-100 text-red-600">
+                  <i class="fas fa-arrow-right mr-1"></i>出圈告警
+                </span>
+              </td>
+              <td class="py-3 px-4">
+                <span class="badge bg-red-100 text-red-600">待处理</span>
+              </td>
+              <td class="py-3 px-4">
+                <div class="flex space-x-2">
+                  <button class="text-blue-600 hover:text-blue-800 text-sm" title="查看详情">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="text-green-600 hover:text-green-800 text-sm" title="处理">
+                    <i class="fas fa-check"></i>
+                  </button>
+                  <button class="text-red-600 hover:text-red-800 text-sm" title="忽略">
+                    <i class="fas fa-times"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr class="border-b border-gray-100 table-row-hover bg-yellow-50">
+              <td class="py-3 px-4">
+                <input type="checkbox" class="rounded border-gray-300">
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-600">2024-01-15 12:20</td>
+              <td class="py-3 px-4 text-sm font-medium text-gray-800">设备 C-105</td>
+              <td class="py-3 px-4 text-sm text-gray-600">Model Z</td>
+              <td class="py-3 px-4 text-sm text-gray-600">广州天河围栏 C 区</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-green-100 text-green-600">
+                  <i class="fas fa-arrow-left mr-1"></i>入圈告警
+                </span>
+              </td>
+              <td class="py-3 px-4">
+                <span class="badge bg-yellow-100 text-yellow-600">处理中</span>
+              </td>
+              <td class="py-3 px-4">
+                <div class="flex space-x-2">
+                  <button class="text-blue-600 hover:text-blue-800 text-sm" title="查看详情">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="text-green-600 hover:text-green-800 text-sm" title="完成">
+                    <i class="fas fa-check-double"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr class="border-b border-gray-100 table-row-hover">
+              <td class="py-3 px-4">
+                <input type="checkbox" class="rounded border-gray-300">
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-600">2024-01-15 11:15</td>
+              <td class="py-3 px-4 text-sm font-medium text-gray-800">设备 D-078</td>
+              <td class="py-3 px-4 text-sm text-gray-600">Model X</td>
+              <td class="py-3 px-4 text-sm text-gray-600">深圳南山围栏 D 区</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-green-100 text-green-600">
+                  <i class="fas fa-arrow-left mr-1"></i>入圈告警
+                </span>
+              </td>
+              <td class="py-3 px-4">
+                <span class="badge bg-green-100 text-green-600">已处理</span>
+              </td>
+              <td class="py-3 px-4">
+                <button class="text-blue-600 hover:text-blue-800 text-sm">查看详情</button>
+              </td>
+            </tr>
+            <tr class="border-b border-gray-100 table-row-hover">
+              <td class="py-3 px-4">
+                <input type="checkbox" class="rounded border-gray-300">
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-600">2024-01-15 10:30</td>
+              <td class="py-3 px-4 text-sm font-medium text-gray-800">设备 E-234</td>
+              <td class="py-3 px-4 text-sm text-gray-600">Model Y</td>
+              <td class="py-3 px-4 text-sm text-gray-600">北京朝阳围栏 A 区</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-red-100 text-red-600">
+                  <i class="fas fa-arrow-right mr-1"></i>出圈告警
+                </span>
+              </td>
+              <td class="py-3 px-4">
+                <span class="badge bg-green-100 text-green-600">已处理</span>
+              </td>
+              <td class="py-3 px-4">
+                <button class="text-blue-600 hover:text-blue-800 text-sm">查看详情</button>
+              </td>
+            </tr>
+            <tr class="table-row-hover">
+              <td class="py-3 px-4">
+                <input type="checkbox" class="rounded border-gray-300">
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-600">2024-01-15 09:45</td>
+              <td class="py-3 px-4 text-sm font-medium text-gray-800">设备 F-156</td>
+              <td class="py-3 px-4 text-sm text-gray-600">Model Z</td>
+              <td class="py-3 px-4 text-sm text-gray-600">上海浦东围栏 B 区</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-green-100 text-green-600">
+                  <i class="fas fa-arrow-left mr-1"></i>入圈告警
+                </span>
+              </td>
+              <td class="py-3 px-4">
+                <span class="badge bg-green-100 text-green-600">已处理</span>
+              </td>
+              <td class="py-3 px-4">
+                <button class="text-blue-600 hover:text-blue-800 text-sm">查看详情</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- 分页 -->
+      <div class="flex items-center justify-between px-4 py-3 border-t border-gray-200">
+        <div class="flex items-center space-x-2">
+          <select class="px-3 py-1 border border-gray-300 rounded-lg text-sm">
+            <option>10 条/页</option>
+            <option>20 条/页</option>
+            <option>50 条/页</option>
+          </select>
+          <span class="text-sm text-gray-600">共 156 条</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <button class="px-3 py-1 border border-gray-300 rounded-lg text-sm hover:bg-gray-50" disabled>
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="px-3 py-1 bg-blue-600 text-white rounded-lg text-sm">1</button>
+          <button class="px-3 py-1 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">2</button>
+          <button class="px-3 py-1 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">3</button>
+          <button class="px-3 py-1 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>设备远程管理系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gray-100">
+  <!-- 主容器 -->
+  <div class="min-h-screen flex">
+    <!-- 侧边栏导航 -->
+    <aside class="w-64 bg-white text-gray-800 shadow-lg flex flex-col">
+      <!-- Logo -->
+      <div class="p-6 border-b border-gray-100">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center text-white">
+            <i class="fas fa-satellite-dish text-xl"></i>
+          </div>
+          <div>
+            <h1 class="text-lg font-bold text-gray-800">设备管理系统</h1>
+            <p class="text-xs text-gray-500">Device Management</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 导航菜单 -->
+      <nav class="p-4 space-y-1 flex-1 overflow-y-auto">
+        <!-- 首页 -->
+        <a href="#" onclick="loadPage('pages/dashboard.html')" class="menu-item flex items-center space-x-3 px-4 py-2.5 rounded-lg cursor-pointer text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fas fa-home w-5 text-gray-400"></i>
+          <span>首页</span>
+        </a>
+
+        <!-- 设备管理 -->
+        <div class="pt-4 pb-2">
+          <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-4">设备管理</p>
+        </div>
+        <a href="#" onclick="loadPage('pages/device-list.html')" class="menu-item flex items-center space-x-3 px-4 py-2.5 rounded-lg cursor-pointer text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fas fa-list w-5 text-gray-400"></i>
+          <span>设备列表</span>
+        </a>
+        <a href="#" onclick="loadPage('pages/device-map.html')" class="menu-item flex items-center space-x-3 px-4 py-2.5 rounded-lg cursor-pointer text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fas fa-map-marked-alt w-5 text-gray-400"></i>
+          <span>设备地图</span>
+        </a>
+        <a href="#" onclick="loadPage('pages/realtime-monitor.html')" class="menu-item flex items-center space-x-3 px-4 py-2.5 rounded-lg cursor-pointer text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fas fa-chart-line w-5 text-gray-400"></i>
+          <span>实时监控</span>
+        </a>
+        <a href="#" onclick="loadPage('pages/history-data.html')" class="menu-item flex items-center space-x-3 px-4 py-2.5 rounded-lg cursor-pointer text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fas fa-history w-5 text-gray-400"></i>
+          <span>历史数据</span>
+        </a>
+        <a href="#" onclick="loadPage('pages/event-records.html')" class="menu-item flex items-center space-x-3 px-4 py-2.5 rounded-lg cursor-pointer text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fas fa-exclamation-triangle w-5 text-gray-400"></i>
+          <span>事件记录</span>
+        </a>
+
+        <!-- 电子围栏 -->
+        <div class="pt-4 pb-2">
+          <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-4">电子围栏</p>
+        </div>
+        <a href="#" onclick="loadPage('pages/geofence.html')" class="menu-item flex items-center space-x-3 px-4 py-2.5 rounded-lg cursor-pointer text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fas fa-dungeon w-5 text-gray-400"></i>
+          <span>围栏管理</span>
+        </a>
+        <a href="#" onclick="loadPage('pages/geofence-alert.html')" class="menu-item flex items-center space-x-3 px-4 py-2.5 rounded-lg cursor-pointer text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fas fa-bell w-5 text-gray-400"></i>
+          <span>围栏告警</span>
+        </a>
+
+        <!-- 解锁机管理 -->
+        <div class="pt-4 pb-2">
+          <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-4">解锁机管理</p>
+        </div>
+        <a href="#" onclick="loadPage('pages/unlock-device.html')" class="menu-item flex items-center space-x-3 px-4 py-2.5 rounded-lg cursor-pointer text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fas fa-lock w-5 text-gray-400"></i>
+          <span>解锁机状态</span>
+        </a>
+        <a href="#" onclick="loadPage('pages/remote-unlock.html')" class="menu-item flex items-center space-x-3 px-4 py-2.5 rounded-lg cursor-pointer text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fas fa-unlock-alt w-5 text-gray-400"></i>
+          <span>远程解锁</span>
+        </a>
+
+        <!-- 保养服务 -->
+        <div class="pt-4 pb-2">
+          <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-4">保养服务</p>
+        </div>
+        <a href="#" onclick="loadPage('pages/maintenance.html')" class="menu-item flex items-center space-x-3 px-4 py-2.5 rounded-lg cursor-pointer text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fas fa-tools w-5 text-gray-400"></i>
+          <span>保养登记</span>
+        </a>
+        <a href="#" onclick="loadPage('pages/maintenance-reminder.html')" class="menu-item flex items-center space-x-3 px-4 py-2.5 rounded-lg cursor-pointer text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fas fa-clipboard-check w-5 text-gray-400"></i>
+          <span>保养提醒</span>
+        </a>
+
+        <!-- 系统配置 -->
+        <div class="pt-4 pb-2">
+          <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-4">系统配置</p>
+        </div>
+        <a href="#" onclick="loadPage('pages/org-management.html')" class="menu-item flex items-center space-x-3 px-4 py-2.5 rounded-lg cursor-pointer text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fas fa-sitemap w-5 text-gray-400"></i>
+          <span>组织管理</span>
+        </a>
+        <a href="#" onclick="loadPage('pages/user-management.html')" class="menu-item flex items-center space-x-3 px-4 py-2.5 rounded-lg cursor-pointer text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fas fa-users w-5 text-gray-400"></i>
+          <span>用户管理</span>
+        </a>
+        <a href="#" onclick="loadPage('pages/role-management.html')" class="menu-item flex items-center space-x-3 px-4 py-2.5 rounded-lg cursor-pointer text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fas fa-user-tag w-5 text-gray-400"></i>
+          <span>角色管理</span>
+        </a>
+        <a href="#" onclick="loadPage('pages/system-config.html')" class="menu-item flex items-center space-x-3 px-4 py-2.5 rounded-lg cursor-pointer text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fas fa-cog w-5 text-gray-400"></i>
+          <span>系统设置</span>
+        </a>
+      </nav>
+
+      <!-- 底部信息 -->
+      <div class="p-4 border-t border-gray-100 bg-gray-50 flex-shrink-0">
+        <div class="text-xs text-gray-500 text-center">
+          <p>&copy; 2024 设备管理系统</p>
+          <p class="mt-1">Version 1.0.0</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="flex-1 flex flex-col">
+      <!-- 顶部栏 -->
+      <header class="bg-white shadow-sm px-6 py-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-4">
+            <button class="text-gray-400 hover:text-gray-600">
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+            <div class="relative">
+              <input type="text" placeholder="搜索设备..." class="input-focus pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 w-64">
+              <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+            </div>
+          </div>
+          <div class="flex items-center space-x-4">
+            <button class="relative flex items-center space-x-2 px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100 rounded-lg" title="消息中心">
+              <i class="fas fa-bell"></i>
+              <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
+            </button>
+            <button class="flex items-center space-x-2 px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100 rounded-lg">
+              <i class="fas fa-globe"></i>
+              <span>中文</span>
+            </button>
+            <button class="flex items-center space-x-2 px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100 rounded-lg" onclick="loadPage('pages/profile.html')">
+              <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                <i class="fas fa-user text-green-600 text-sm"></i>
+              </div>
+              <span>管理员</span>
+            </button>
+            <button class="text-gray-400 hover:text-gray-600" title="退出">
+              <i class="fas fa-sign-out-alt text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- 内容区域 (iframe) -->
+      <div class="flex-1 p-6 overflow-hidden">
+        <iframe id="contentFrame" src="pages/dashboard.html" class="w-full h-full border-0 rounded-lg shadow-lg bg-white" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function loadPage(url) {
+      const iframe = document.getElementById('contentFrame');
+      iframe.src = url;
+      
+      // 更新菜单激活状态
+      document.querySelectorAll('.menu-item').forEach(item => {
+        item.classList.remove('bg-green-50', 'text-green-600');
+        item.querySelector('i').classList.remove('text-green-600');
+        item.querySelector('i').classList.add('text-gray-400');
+      });
+      
+      // 添加激活状态到当前点击的菜单项
+      const currentItem = event.currentTarget;
+      currentItem.classList.add('bg-green-50', 'text-green-600');
+      currentItem.querySelector('i').classList.remove('text-gray-400');
+      currentItem.querySelector('i').classList.add('text-green-600');
+    }
+
+    // 页面加载完成后默认激活首页
+    document.addEventListener('DOMContentLoaded', function() {
+      const firstMenuItem = document.querySelector('.menu-item');
+      if (firstMenuItem) {
+        firstMenuItem.classList.add('bg-green-50', 'text-green-600');
+        const icon = firstMenuItem.querySelector('i');
+        icon.classList.remove('text-gray-400');
+        icon.classList.add('text-green-600');
+      }
+    });
+  </script>
+</body>
+</html>

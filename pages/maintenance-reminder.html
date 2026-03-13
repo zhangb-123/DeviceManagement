@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>保养提醒 - 设备远程管理系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-gray-50">
+  <div class="p-6">
+    <!-- 页面标题 -->
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-800">保养提醒配置</h1>
+        <p class="text-gray-500 text-sm mt-1">设置设备保养提醒阈值</p>
+      </div>
+    </div>
+
+    <!-- 配置说明 -->
+    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
+      <div class="flex items-start">
+        <i class="fas fa-info-circle text-blue-500 text-xl mr-3 mt-0.5"></i>
+        <div>
+          <p class="font-medium text-blue-800 mb-1">配置说明</p>
+          <p class="text-sm text-blue-700">
+            您可以设置设备的工作小时数或累计运行里程作为保养提醒条件。当设备达到设定的阈值时，系统将自动发送保养提醒通知。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- 保养提醒配置 -->
+      <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="font-bold text-gray-800 mb-4">
+          <i class="fas fa-cog mr-2 text-blue-600"></i>提醒阈值配置
+        </h2>
+        <form class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">保养周期类型</label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center p-3 border-2 border-blue-500 bg-blue-50 rounded-lg cursor-pointer">
+                <input type="radio" name="cycleType" value="hours" class="text-blue-600" checked>
+                <span class="ml-2 text-gray-700">工作小时数</span>
+              </label>
+              <label class="flex items-center justify-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                <input type="radio" name="cycleType" value="mileage" class="text-blue-600">
+                <span class="ml-2 text-gray-700">累计里程</span>
+              </label>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">提醒阈值 <span class="text-red-600">*</span></label>
+            <div class="flex items-center space-x-2">
+              <input type="number" value="500" class="input-focus flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none">
+              <span class="text-gray-600">小时</span>
+            </div>
+            <p class="text-xs text-gray-500 mt-1">设备每运行 500 小时提醒保养一次</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">提前提醒时间</label>
+            <div class="flex items-center space-x-2">
+              <input type="number" value="50" class="input-focus flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none">
+              <span class="text-gray-600">小时</span>
+            </div>
+            <p class="text-xs text-gray-500 mt-1">距离保养时间还有 50 小时时开始提醒</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">通知方式</label>
+            <div class="space-y-2">
+              <label class="flex items-center space-x-2">
+                <input type="checkbox" checked class="rounded text-blue-600">
+                <span class="text-sm text-gray-700">系统消息</span>
+              </label>
+              <label class="flex items-center space-x-2">
+                <input type="checkbox" checked class="rounded text-blue-600">
+                <span class="text-sm text-gray-700">邮件通知</span>
+              </label>
+              <label class="flex items-center space-x-2">
+                <input type="checkbox" class="rounded text-blue-600">
+                <span class="text-sm text-gray-700">短信通知</span>
+              </label>
+            </div>
+          </div>
+          <div class="flex space-x-3 pt-4">
+            <button type="button" class="btn-press flex-1 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+              <i class="fas fa-save mr-2"></i>保存配置
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 待保养设备列表 -->
+      <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="font-bold text-gray-800 mb-4">
+          <i class="fas fa-clipboard-check mr-2 text-orange-600"></i>待保养设备
+          <span class="text-sm font-normal text-gray-500 ml-2">共 18 台</span>
+        </h2>
+        <div class="space-y-3 max-h-96 overflow-y-auto">
+          <div class="p-4 border border-red-200 bg-red-50 rounded-lg">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center space-x-2">
+                <i class="fas fa-exclamation-circle text-red-500"></i>
+                <span class="font-medium text-gray-800">设备 A-001</span>
+              </div>
+              <span class="text-xs text-red-600 font-medium">超期 5 天</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-gray-600">已运行：520 小时</span>
+              <span class="text-gray-600">阈值：500 小时</span>
+            </div>
+            <button class="w-full mt-2 py-1 text-xs bg-red-600 text-white rounded hover:bg-red-700">
+              立即保养
+            </button>
+          </div>
+          <div class="p-4 border border-orange-200 bg-orange-50 rounded-lg">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center space-x-2">
+                <i class="fas fa-exclamation-triangle text-orange-500"></i>
+                <span class="font-medium text-gray-800">设备 B-023</span>
+              </div>
+              <span class="text-xs text-orange-600 font-medium">剩余 20 小时</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-gray-600">已运行：480 小时</span>
+              <span class="text-gray-600">阈值：500 小时</span>
+            </div>
+            <button class="w-full mt-2 py-1 text-xs bg-orange-600 text-white rounded hover:bg-orange-700">
+              安排保养
+            </button>
+          </div>
+          <div class="p-4 border border-yellow-200 bg-yellow-50 rounded-lg">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center space-x-2">
+                <i class="fas fa-info-circle text-yellow-500"></i>
+                <span class="font-medium text-gray-800">设备 C-105</span>
+              </div>
+              <span class="text-xs text-yellow-600 font-medium">剩余 45 小时</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-gray-600">已运行：455 小时</span>
+              <span class="text-gray-600">阈值：500 小时</span>
+            </div>
+            <button class="w-full mt-2 py-1 text-xs bg-yellow-600 text-white rounded hover:bg-yellow-700">
+              安排保养
+            </button>
+          </div>
+          <div class="p-4 border border-yellow-200 bg-yellow-50 rounded-lg">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center space-x-2">
+                <i class="fas fa-info-circle text-yellow-500"></i>
+                <span class="font-medium text-gray-800">设备 D-078</span>
+              </div>
+              <span class="text-xs text-yellow-600 font-medium">剩余 38 小时</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-gray-600">已运行：462 小时</span>
+              <span class="text-gray-600">阈值：500 小时</span>
+            </div>
+            <button class="w-full mt-2 py-1 text-xs bg-yellow-600 text-white rounded hover:bg-yellow-700">
+              安排保养
+            </button>
+          </div>
+        </div>
+        <button class="w-full mt-4 py-2 text-blue-600 hover:bg-blue-50 rounded-lg text-sm">
+          查看全部待保养设备 <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

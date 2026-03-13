@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户管理 - 设备远程管理系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-gray-50">
+  <div class="p-6">
+    <!-- 页面标题 -->
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-800">用户管理</h1>
+        <p class="text-gray-500 text-sm mt-1">管理系统用户，支持创建、编辑和删除</p>
+      </div>
+      <button class="btn-press px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+        <i class="fas fa-user-plus mr-2"></i>创建用户
+      </button>
+    </div>
+
+    <!-- 统计卡片 -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+      <div class="bg-white rounded-lg shadow p-4">
+        <p class="text-sm text-gray-500">用户总数</p>
+        <p class="text-2xl font-bold text-gray-800">156</p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4">
+        <p class="text-sm text-gray-500">管理员</p>
+        <p class="text-2xl font-bold text-blue-600">12</p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4">
+        <p class="text-sm text-gray-500">普通用户</p>
+        <p class="text-2xl font-bold text-green-600">128</p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4">
+        <p class="text-sm text-gray-500">本月新增</p>
+        <p class="text-2xl font-bold text-purple-600">23</p>
+      </div>
+    </div>
+
+    <!-- 筛选栏 -->
+    <div class="bg-white rounded-lg shadow p-4 mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="relative">
+          <input type="text" placeholder="用户名/姓名/手机号" class="input-focus w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none">
+          <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+        </div>
+        <select class="input-focus w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none">
+          <option value="">角色</option>
+          <option value="admin">管理员</option>
+          <option value="user">普通用户</option>
+        </select>
+        <select class="input-focus w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none">
+          <option value="">组织</option>
+          <option value="org-a">总公司</option>
+          <option value="org-b">北京分公司</option>
+        </select>
+        <button class="btn-press px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+          <i class="fas fa-search mr-2"></i>查询
+        </button>
+      </div>
+    </div>
+
+    <!-- 用户表格 -->
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-gray-50">
+            <tr class="border-b border-gray-200">
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">用户 ID</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">用户名</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">姓名</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">手机号</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">邮箱</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">角色</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">组织</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">状态</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-gray-100 table-row-hover">
+              <td class="py-3 px-4 text-sm text-gray-600">U2024001</td>
+              <td class="py-3 px-4">
+                <div class="flex items-center space-x-2">
+                  <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-sm">张</div>
+                  <span class="font-medium text-gray-800">zhangsan</span>
+                </div>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-800">张三</td>
+              <td class="py-3 px-4 text-sm text-gray-600">138****5678</td>
+              <td class="py-3 px-4 text-sm text-gray-600">zhang@example.com</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-blue-100 text-blue-600">管理员</span>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-600">总公司</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-green-100 text-green-600">正常</span>
+              </td>
+              <td class="py-3 px-4">
+                <div class="flex space-x-2">
+                  <button class="text-blue-600 hover:text-blue-800" title="编辑">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="text-red-600 hover:text-red-800" title="删除">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr class="border-b border-gray-100 table-row-hover">
+              <td class="py-3 px-4 text-sm text-gray-600">U2024002</td>
+              <td class="py-3 px-4">
+                <div class="flex items-center space-x-2">
+                  <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold text-sm">李</div>
+                  <span class="font-medium text-gray-800">lisi</span>
+                </div>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-800">李四</td>
+              <td class="py-3 px-4 text-sm text-gray-600">139****1234</td>
+              <td class="py-3 px-4 text-sm text-gray-600">li@example.com</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-green-100 text-green-600">普通用户</span>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-600">北京分公司</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-green-100 text-green-600">正常</span>
+              </td>
+              <td class="py-3 px-4">
+                <div class="flex space-x-2">
+                  <button class="text-blue-600 hover:text-blue-800" title="编辑">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="text-red-600 hover:text-red-800" title="删除">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr class="border-b border-gray-100 table-row-hover">
+              <td class="py-3 px-4 text-sm text-gray-600">U2024003</td>
+              <td class="py-3 px-4">
+                <div class="flex items-center space-x-2">
+                  <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-bold text-sm">王</div>
+                  <span class="font-medium text-gray-800">wangwu</span>
+                </div>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-800">王五</td>
+              <td class="py-3 px-4 text-sm text-gray-600">136****9876</td>
+              <td class="py-3 px-4 text-sm text-gray-600">wang@example.com</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-green-100 text-green-600">普通用户</span>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-600">上海分公司</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-gray-100 text-gray-600">禁用</span>
+              </td>
+              <td class="py-3 px-4">
+                <div class="flex space-x-2">
+                  <button class="text-blue-600 hover:text-blue-800" title="编辑">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="text-red-600 hover:text-red-800" title="删除">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr class="border-b border-gray-100 table-row-hover">
+              <td class="py-3 px-4 text-sm text-gray-600">U2024004</td>
+              <td class="py-3 px-4">
+                <div class="flex items-center space-x-2">
+                  <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 font-bold text-sm">赵</div>
+                  <span class="font-medium text-gray-800">zhaoliu</span>
+                </div>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-800">赵六</td>
+              <td class="py-3 px-4 text-sm text-gray-600">137****5432</td>
+              <td class="py-3 px-4 text-sm text-gray-600">zhao@example.com</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-blue-100 text-blue-600">管理员</span>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-600">广州分公司</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-green-100 text-green-600">正常</span>
+              </td>
+              <td class="py-3 px-4">
+                <div class="flex space-x-2">
+                  <button class="text-blue-600 hover:text-blue-800" title="编辑">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="text-red-600 hover:text-red-800" title="删除">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr class="table-row-hover">
+              <td class="py-3 px-4 text-sm text-gray-600">U2024005</td>
+              <td class="py-3 px-4">
+                <div class="flex items-center space-x-2">
+                  <div class="w-8 h-8 bg-cyan-100 rounded-full flex items-center justify-center text-cyan-600 font-bold text-sm">孙</div>
+                  <span class="font-medium text-gray-800">sunqi</span>
+                </div>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-800">孙七</td>
+              <td class="py-3 px-4 text-sm text-gray-600">135****6789</td>
+              <td class="py-3 px-4 text-sm text-gray-600">sun@example.com</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-green-100 text-green-600">普通用户</span>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-600">深圳分公司</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-green-100 text-green-600">正常</span>
+              </td>
+              <td class="py-3 px-4">
+                <div class="flex space-x-2">
+                  <button class="text-blue-600 hover:text-blue-800" title="编辑">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="text-red-600 hover:text-red-800" title="删除">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- 分页 -->
+      <div class="flex items-center justify-between px-4 py-3 border-t border-gray-200">
+        <div class="flex items-center space-x-2">
+          <select class="px-3 py-1 border border-gray-300 rounded-lg text-sm">
+            <option>10 条/页</option>
+            <option>20 条/页</option>
+            <option>50 条/页</option>
+          </select>
+          <span class="text-sm text-gray-600">共 156 条</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <button class="px-3 py-1 border border-gray-300 rounded-lg text-sm hover:bg-gray-50" disabled>
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="px-3 py-1 bg-blue-600 text-white rounded-lg text-sm">1</button>
+          <button class="px-3 py-1 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">2</button>
+          <button class="px-3 py-1 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">3</button>
+          <button class="px-3 py-1 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

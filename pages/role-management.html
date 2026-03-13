@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>角色管理 - 设备远程管理系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-gray-50">
+  <div class="p-6">
+    <!-- 页面标题 -->
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-800">角色管理</h1>
+        <p class="text-gray-500 text-sm mt-1">创建和管理角色，分配功能权限</p>
+      </div>
+      <button class="btn-press px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+        <i class="fas fa-plus mr-2"></i>创建角色
+      </button>
+    </div>
+
+    <!-- 角色列表 -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+      <!-- 角色卡片 1 -->
+      <div class="bg-white rounded-lg shadow-lg overflow-hidden border-2 border-blue-500">
+        <div class="bg-gradient-to-r from-blue-500 to-blue-600 p-4 text-white">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                <i class="fas fa-user-shield text-2xl"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg">系统管理员</h3>
+                <p class="text-xs text-blue-100">拥有所有权限</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-gray-600">用户数</span>
+              <span class="font-medium text-gray-800">12 人</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-gray-600">创建时间</span>
+              <span class="font-medium text-gray-800">2023-01-01</span>
+            </div>
+          </div>
+          <div class="flex space-x-2">
+            <button class="flex-1 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 text-sm">
+              <i class="fas fa-edit mr-1"></i>编辑
+            </button>
+            <button class="flex-1 py-2 bg-purple-50 text-purple-600 rounded-lg hover:bg-purple-100 text-sm">
+              <i class="fas fa-key mr-1"></i>权限
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 角色卡片 2 -->
+      <div class="bg-white rounded-lg shadow-lg overflow-hidden border-2 border-green-500">
+        <div class="bg-gradient-to-r from-green-500 to-green-600 p-4 text-white">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                <i class="fas fa-user-tie text-2xl"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg">运营经理</h3>
+                <p class="text-xs text-green-100">管理设备和用户</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-gray-600">用户数</span>
+              <span class="font-medium text-gray-800">28 人</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-gray-600">创建时间</span>
+              <span class="font-medium text-gray-800">2023-03-15</span>
+            </div>
+          </div>
+          <div class="flex space-x-2">
+            <button class="flex-1 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 text-sm">
+              <i class="fas fa-edit mr-1"></i>编辑
+            </button>
+            <button class="flex-1 py-2 bg-purple-50 text-purple-600 rounded-lg hover:bg-purple-100 text-sm">
+              <i class="fas fa-key mr-1"></i>权限
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 角色卡片 3 -->
+      <div class="bg-white rounded-lg shadow-lg overflow-hidden border-2 border-gray-300">
+        <div class="bg-gradient-to-r from-gray-400 to-gray-500 p-4 text-white">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                <i class="fas fa-user text-2xl"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg">普通用户</h3>
+                <p class="text-xs text-gray-100">基础查看权限</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-gray-600">用户数</span>
+              <span class="font-medium text-gray-800">116 人</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-gray-600">创建时间</span>
+              <span class="font-medium text-gray-800">2023-01-01</span>
+            </div>
+          </div>
+          <div class="flex space-x-2">
+            <button class="flex-1 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 text-sm">
+              <i class="fas fa-edit mr-1"></i>编辑
+            </button>
+            <button class="flex-1 py-2 bg-purple-50 text-purple-600 rounded-lg hover:bg-purple-100 text-sm">
+              <i class="fas fa-key mr-1"></i>权限
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 权限配置示例 -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <h2 class="font-bold text-gray-800 mb-4">
+        <i class="fas fa-key mr-2 text-purple-600"></i>功能权限配置示例
+      </h2>
+      <div class="space-y-4">
+        <div class="border border-gray-200 rounded-lg p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-gray-800">设备管理</h3>
+            <label class="flex items-center cursor-pointer">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600 relative"></div>
+            </label>
+          </div>
+          <div class="grid grid-cols-4 gap-2 ml-6">
+            <label class="flex items-center space-x-2 text-sm">
+              <input type="checkbox" checked class="rounded text-blue-600">
+              <span class="text-gray-700">查看设备</span>
+            </label>
+            <label class="flex items-center space-x-2 text-sm">
+              <input type="checkbox" checked class="rounded text-blue-600">
+              <span class="text-gray-700">添加设备</span>
+            </label>
+            <label class="flex items-center space-x-2 text-sm">
+              <input type="checkbox" checked class="rounded text-blue-600">
+              <span class="text-gray-700">编辑设备</span>
+            </label>
+            <label class="flex items-center space-x-2 text-sm">
+              <input type="checkbox" class="rounded text-blue-600">
+              <span class="text-gray-700">删除设备</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-lg p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-gray-800">解锁机管理</h3>
+            <label class="flex items-center cursor-pointer">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600 relative"></div>
+            </label>
+          </div>
+          <div class="grid grid-cols-4 gap-2 ml-6">
+            <label class="flex items-center space-x-2 text-sm">
+              <input type="checkbox" checked class="rounded text-blue-600">
+              <span class="text-gray-700">查看状态</span>
+            </label>
+            <label class="flex items-center space-x-2 text-sm">
+              <input type="checkbox" checked class="rounded text-blue-600">
+              <span class="text-gray-700">远程锁机</span>
+            </label>
+            <label class="flex items-center space-x-2 text-sm">
+              <input type="checkbox" checked class="rounded text-blue-600">
+              <span class="text-gray-700">远程解锁</span>
+            </label>
+            <label class="flex items-center space-x-2 text-sm">
+              <input type="checkbox" class="rounded text-blue-600">
+              <span class="text-gray-700">解锁记录</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-lg p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-gray-800">系统配置</h3>
+            <label class="flex items-center cursor-pointer">
+              <input type="checkbox" class="sr-only peer">
+              <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600 relative"></div>
+            </label>
+          </div>
+          <div class="grid grid-cols-4 gap-2 ml-6">
+            <label class="flex items-center space-x-2 text-sm">
+              <input type="checkbox" disabled class="rounded text-blue-600">
+              <span class="text-gray-400">组织管理</span>
+            </label>
+            <label class="flex items-center space-x-2 text-sm">
+              <input type="checkbox" disabled class="rounded text-blue-600">
+              <span class="text-gray-400">用户管理</span>
+            </label>
+            <label class="flex items-center space-x-2 text-sm">
+              <input type="checkbox" disabled class="rounded text-blue-600">
+              <span class="text-gray-400">角色管理</span>
+            </label>
+            <label class="flex items-center space-x-2 text-sm">
+              <input type="checkbox" disabled class="rounded text-blue-600">
+              <span class="text-gray-400">系统设置</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

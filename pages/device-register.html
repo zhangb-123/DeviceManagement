@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>设备注册 - 设备远程管理系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-gray-50">
+  <div class="p-6">
+    <!-- 页面标题 -->
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-2xl font-semibold text-gray-800">设备注册</h1>
+        <p class="text-sm text-gray-500 mt-1">填写设备信息并完成注册</p>
+      </div>
+      <div class="flex items-center space-x-3">
+        <button onclick="window.location.href='device-list.html'" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 text-sm font-medium">
+          <i class="fas fa-times mr-2"></i>取消
+        </button>
+        <button class="px-6 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 text-sm font-medium">
+          <i class="fas fa-save mr-2"></i>保存
+        </button>
+      </div>
+    </div>
+
+    <!-- 步骤指示器 -->
+    <div class="mb-8">
+      <div class="flex items-center justify-center space-x-8">
+        <div class="flex items-center">
+          <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm font-medium">
+            <i class="fas fa-check"></i>
+          </div>
+          <span class="ml-2 text-sm font-medium text-gray-800">基本信息</span>
+        </div>
+        <div class="flex-1 h-0.5 bg-gray-200"></div>
+        <div class="flex items-center">
+          <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 text-sm font-medium">
+            2
+          </div>
+          <span class="ml-2 text-sm font-medium text-gray-500">高级配置</span>
+        </div>
+        <div class="flex-1 h-0.5 bg-gray-200"></div>
+        <div class="flex items-center">
+          <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 text-sm font-medium">
+            3
+          </div>
+          <span class="ml-2 text-sm font-medium text-gray-500">完成</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 表单 -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- 左侧表单 -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <h3 class="font-semibold text-gray-800 mb-6">基本信息</h3>
+        <div class="space-y-5">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">设备名称 <span class="text-red-500">*</span></label>
+            <input type="text" placeholder="请输入设备名称" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">设备序列号 <span class="text-red-500">*</span></label>
+            <input type="text" placeholder="请输入设备序列号" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+            <p class="text-xs text-gray-500 mt-1">通常以 SN 开头，长度为 12 位字符</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">VIN 码 <span class="text-red-500">*</span></label>
+            <input type="text" placeholder="请输入 VIN 码" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+            <p class="text-xs text-gray-500 mt-1">17 位字母数字组合</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">设备分类 <span class="text-red-500">*</span></label>
+            <select class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+              <option value="">请选择设备分类</option>
+              <option value="type-a">类型 A</option>
+              <option value="type-b">类型 B</option>
+              <option value="type-c">类型 C</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">设备型号 <span class="text-red-500">*</span></label>
+            <select class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+              <option value="">请选择设备型号</option>
+              <option value="model-x">Model X</option>
+              <option value="model-y">Model Y</option>
+              <option value="model-z">Model Z</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">客户名称 <span class="text-red-500">*</span></label>
+            <select class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+              <option value="">请选择客户</option>
+              <option value="customer-a">某某公司</option>
+              <option value="customer-b">某某集团</option>
+              <option value="customer-c">某某工厂</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">所属组织</label>
+            <select class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+              <option value="">请选择组织</option>
+              <option value="org-a">总公司</option>
+              <option value="org-b">北京分公司</option>
+              <option value="org-c">上海分公司</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">T-AMS ID</label>
+            <input type="text" placeholder="请输入 T-AMS ID" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧信息 -->
+      <div>
+        <!-- 高级配置 -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-6">
+          <h3 class="font-semibold text-gray-800 mb-6">高级配置</h3>
+          <div class="space-y-5">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">设备位置</label>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <input type="text" placeholder="经度" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+                <div>
+                  <input type="text" placeholder="纬度" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">出厂日期</label>
+              <input type="date" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">购买日期</label>
+              <input type="date" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">保修期限</label>
+              <select class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                <option value="12">12个月</option>
+                <option value="24">24个月</option>
+                <option value="36">36个月</option>
+                <option value="48">48个月</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">备注信息</label>
+              <textarea rows="4" placeholder="请输入备注信息..." class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 resize-none"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 提示信息 -->
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-4">
+          <div class="flex items-start">
+            <i class="fas fa-info-circle text-blue-500 text-lg mt-0.5 mr-3"></i>
+            <div>
+              <p class="font-medium text-blue-800 mb-1">重要提示</p>
+              <p class="text-sm text-blue-700">设备注册后将立即激活，确保所有信息准确无误后再提交。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

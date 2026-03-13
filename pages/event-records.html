@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>事件记录 - 设备远程管理系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-gray-50">
+  <div class="p-6">
+    <!-- 页面标题 -->
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-800">事件记录</h1>
+        <p class="text-gray-500 text-sm mt-1">查看设备事件记录，支持筛选和导出</p>
+      </div>
+      <button class="btn-press px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+        <i class="fas fa-file-excel mr-2"></i>导出 Excel
+      </button>
+    </div>
+
+    <!-- 筛选栏 -->
+    <div class="bg-white rounded-lg shadow p-4 mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+        <div class="relative">
+          <input type="text" placeholder="设备序列号/名称" class="input-focus w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none">
+          <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+        </div>
+        <select class="input-focus w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none">
+          <option value="">事件类型</option>
+          <option value="alarm">告警事件</option>
+          <option value="warning">警告事件</option>
+          <option value="maintenance">保养事件</option>
+          <option value="lock">锁机事件</option>
+          <option value="geofence">围栏事件</option>
+        </select>
+        <select class="input-focus w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none">
+          <option value="">事件状态</option>
+          <option value="pending">待处理</option>
+          <option value="processing">处理中</option>
+          <option value="resolved">已解决</option>
+          <option value="ignored">已忽略</option>
+        </select>
+        <input type="date" class="input-focus w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none" placeholder="开始日期">
+        <input type="date" class="input-focus w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none" placeholder="结束日期">
+      </div>
+      <div class="flex items-center justify-between mt-4">
+        <div class="flex space-x-2">
+          <button class="btn-press px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+            <i class="fas fa-search mr-2"></i>查询
+          </button>
+          <button class="btn-press px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+            <i class="fas fa-redo mr-2"></i>重置
+          </button>
+        </div>
+        <p class="text-sm text-gray-600">共找到 <span class="font-semibold text-gray-800">328</span> 条记录</p>
+      </div>
+    </div>
+
+    <!-- 事件类型统计 -->
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-6">
+      <div class="bg-white rounded-lg shadow p-4 border-l-4 border-red-500">
+        <p class="text-sm text-gray-500">告警事件</p>
+        <p class="text-2xl font-bold text-red-600">45</p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4 border-l-4 border-yellow-500">
+        <p class="text-sm text-gray-500">警告事件</p>
+        <p class="text-2xl font-bold text-yellow-600">82</p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4 border-l-4 border-blue-500">
+        <p class="text-sm text-gray-500">保养事件</p>
+        <p class="text-2xl font-bold text-blue-600">126</p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4 border-l-4 border-purple-500">
+        <p class="text-sm text-gray-500">锁机事件</p>
+        <p class="text-2xl font-bold text-purple-600">38</p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4 border-l-4 border-green-500">
+        <p class="text-sm text-gray-500">围栏事件</p>
+        <p class="text-2xl font-bold text-green-600">37</p>
+      </div>
+    </div>
+
+    <!-- 事件表格 -->
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-gray-50">
+            <tr class="border-b border-gray-200">
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">事件 ID</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">时间</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">设备名称</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">事件类型</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">事件描述</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">状态</th>
+              <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-gray-100 table-row-hover">
+              <td class="py-3 px-4 text-sm text-gray-600">EVT20240115001</td>
+              <td class="py-3 px-4 text-sm text-gray-600">2024-01-15 14:32</td>
+              <td class="py-3 px-4 text-sm font-medium text-gray-800">设备 A-001</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-red-100 text-red-600">
+                  <i class="fas fa-exclamation-circle mr-1"></i>出圈告警
+                </span>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-600">设备驶出电子围栏区域</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-red-100 text-red-600">待处理</span>
+              </td>
+              <td class="py-3 px-4">
+                <button class="text-blue-600 hover:text-blue-800 text-sm mr-2">查看</button>
+                <button class="text-green-600 hover:text-green-800 text-sm">处理</button>
+              </td>
+            </tr>
+            <tr class="border-b border-gray-100 table-row-hover">
+              <td class="py-3 px-4 text-sm text-gray-600">EVT20240115002</td>
+              <td class="py-3 px-4 text-sm text-gray-600">2024-01-15 13:15</td>
+              <td class="py-3 px-4 text-sm font-medium text-gray-800">设备 B-023</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-blue-100 text-blue-600">
+                  <i class="fas fa-tools mr-1"></i>保养提醒
+                </span>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-600">设备达到保养周期</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-yellow-100 text-yellow-600">处理中</span>
+              </td>
+              <td class="py-3 px-4">
+                <button class="text-blue-600 hover:text-blue-800 text-sm mr-2">查看</button>
+                <button class="text-green-600 hover:text-green-800 text-sm">处理</button>
+              </td>
+            </tr>
+            <tr class="border-b border-gray-100 table-row-hover">
+              <td class="py-3 px-4 text-sm text-gray-600">EVT20240115003</td>
+              <td class="py-3 px-4 text-sm text-gray-600">2024-01-15 11:48</td>
+              <td class="py-3 px-4 text-sm font-medium text-gray-800">设备 C-105</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-purple-100 text-purple-600">
+                  <i class="fas fa-unlock-alt mr-1"></i>远程解锁
+                </span>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-600">管理员执行远程解锁操作</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-green-100 text-green-600">已解决</span>
+              </td>
+              <td class="py-3 px-4">
+                <button class="text-blue-600 hover:text-blue-800 text-sm mr-2">查看</button>
+              </td>
+            </tr>
+            <tr class="border-b border-gray-100 table-row-hover">
+              <td class="py-3 px-4 text-sm text-gray-600">EVT20240115004</td>
+              <td class="py-3 px-4 text-sm text-gray-600">2024-01-15 10:22</td>
+              <td class="py-3 px-4 text-sm font-medium text-gray-800">设备 D-078</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-green-100 text-green-600">
+                  <i class="fas fa-dungeon mr-1"></i>入圈告警
+                </span>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-600">设备进入电子围栏区域</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-green-100 text-green-600">已解决</span>
+              </td>
+              <td class="py-3 px-4">
+                <button class="text-blue-600 hover:text-blue-800 text-sm mr-2">查看</button>
+              </td>
+            </tr>
+            <tr class="border-b border-gray-100 table-row-hover">
+              <td class="py-3 px-4 text-sm text-gray-600">EVT20240115005</td>
+              <td class="py-3 px-4 text-sm text-gray-600">2024-01-15 09:05</td>
+              <td class="py-3 px-4 text-sm font-medium text-gray-800">设备 E-234</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-yellow-100 text-yellow-600">
+                  <i class="fas fa-exclamation-triangle mr-1"></i>设备离线
+                </span>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-600">设备超过 2 小时未连接</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-gray-100 text-gray-600">已忽略</span>
+              </td>
+              <td class="py-3 px-4">
+                <button class="text-blue-600 hover:text-blue-800 text-sm mr-2">查看</button>
+                <button class="text-green-600 hover:text-green-800 text-sm">恢复</button>
+              </td>
+            </tr>
+            <tr class="table-row-hover">
+              <td class="py-3 px-4 text-sm text-gray-600">EVT20240115006</td>
+              <td class="py-3 px-4 text-sm text-gray-600">2024-01-15 08:30</td>
+              <td class="py-3 px-4 text-sm font-medium text-gray-800">设备 F-156</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-red-100 text-red-600">
+                  <i class="fas fa-tachometer-alt mr-1"></i>超速告警
+                </span>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-600">设备速度超过设定阈值</td>
+              <td class="py-3 px-4">
+                <span class="badge bg-green-100 text-green-600">已解决</span>
+              </td>
+              <td class="py-3 px-4">
+                <button class="text-blue-600 hover:text-blue-800 text-sm mr-2">查看</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- 分页 -->
+      <div class="flex items-center justify-between px-4 py-3 border-t border-gray-200">
+        <div class="flex items-center space-x-2">
+          <select class="px-3 py-1 border border-gray-300 rounded-lg text-sm">
+            <option>10 条/页</option>
+            <option>20 条/页</option>
+            <option>50 条/页</option>
+          </select>
+          <span class="text-sm text-gray-600">共 328 条</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <button class="px-3 py-1 border border-gray-300 rounded-lg text-sm hover:bg-gray-50" disabled>
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="px-3 py-1 bg-blue-600 text-white rounded-lg text-sm">1</button>
+          <button class="px-3 py-1 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">2</button>
+          <button class="px-3 py-1 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">3</button>
+          <span class="text-sm text-gray-600">...</span>
+          <button class="px-3 py-1 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">17</button>
+          <button class="px-3 py-1 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
